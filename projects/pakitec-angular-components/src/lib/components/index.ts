@@ -33,3 +33,4 @@ export * from './alert/paki-alert';
 export * from './spinner/paki-spinner';
 export * from './steps/paki-steps';
 export * from './swatch-picker/paki-swatch-picker';
+export * from './app-shell/paki-app-shell';

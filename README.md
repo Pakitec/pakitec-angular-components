@@ -59,6 +59,31 @@ abre fora do componente e não recebe variáveis de campo.
 - `mask` aceita `cep`, `phone`, `cpf`, `cnpj` (só dígitos), `cnpj-alphanumeric`,
   `card` e `card-expiry`. O controle recebe o texto formatado. A máscara não valida o conteúdo.
 
+## App shell
+
+`paki-app-shell` monta o menu lateral (248 px), o cabeçalho (72 px) e o `<main>`.
+Até 1023 px o menu vira gaveta. Requer o router do Angular.
+
+```html
+<paki-app-shell
+  brand="Acme" brandImage="logo.png" brandRoute="/inicio" [items]="items"
+  heading="Clientes" subheading="Cadastro" accountName="Loja Centro"
+  accountDetail="ana@acme.test" footnote="versão 1.0" (logout)="confirmLogout()">
+  <button pakiShellActions pakiIconButton icon="lua" label="Ativar tema escuro" bordered></button>
+  <button pakiShellMenuFooter pakiButton variant="outline">Ajuda</button>
+  <router-outlet />
+</paki-app-shell>
+```
+
+- `items` aceita links (`label`, `route`, `icon`, `activeRoutes`), `{ group }` e `{ divider: true }`.
+  Um link fica atual na própria rota, nas sub-rotas e em `activeRoutes`.
+- `logout` só avisa: a aplicação confirma e encerra a sessão.
+- `openMenu()` e `closeMenu()` controlam a gaveta. Chame `closeMenu()` antes de abrir
+  um diálogo por um controle do rodapé do menu.
+- Textos: `skipLabel`, `menuLabel`, `openMenuLabel`, `closeMenuLabel` e `logoutLabel`.
+- Variáveis: `--paki-shell-menu-width`, `--paki-shell-header-height` e
+  `--paki-shell-menu-active-color`.
+
 ## Badge e dialog
 
 - `paki-badge` aceita também os tons `primary` e `outline` (neutro com borda).
@@ -106,3 +131,4 @@ O toolbar do Storybook permite alternar entre os temas claro e escuro.
 - Alert
 - Spinner
 - Steps
+- App shell (menu lateral ou gaveta, cabeçalho e conteúdo)
