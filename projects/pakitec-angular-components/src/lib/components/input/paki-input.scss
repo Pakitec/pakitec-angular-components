@@ -42,6 +42,10 @@ input {
   &[aria-invalid='true'] {
     border-color: var(--paki-field-error-color, var(--color-error-field));
   }
+  &[readonly] {
+    background: var(--paki-field-readonly-bg, var(--paki-field-bg, var(--color-bg-surface)));
+    color: var(--paki-field-readonly-color, var(--color-text-faint));
+  }
   &:disabled {
     background: var(--paki-field-disabled-bg, var(--paki-field-bg, var(--color-bg-surface)));
     color: var(--paki-field-disabled-color, var(--paki-field-color, var(--color-text-primary)));

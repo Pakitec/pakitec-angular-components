@@ -38,6 +38,7 @@ abre fora do componente e não recebe variáveis de campo.
 | Botão, por variação (`primary`, `secondary`, `outline`, `ghost`, `danger`) | `--paki-button-<variação>-{bg,color,border-color,hover-bg,hover-border-color}` |
 | Controle de `paki-input`, `paki-select`, `paki-textarea` e `paki-date` | `--paki-field-{bg,color,border-color,border-width,radius,font-size,font-weight,min-height,padding-block,padding-inline}` |
 | Foco, erro e desabilitado do controle | `--paki-field-{focus-border-color,focus-shadow,focus-outline,error-color,disabled-bg,disabled-color,disabled-opacity}` |
+| `paki-input` somente leitura | `--paki-field-readonly-{bg,color}` |
 | Altura mínima do `paki-textarea` | `--paki-field-textarea-min-height` |
 | Rótulo do campo | `--paki-field-label-{color,font-size,font-weight,letter-spacing,text-transform,gap}` |
 | Dica e erro do campo | `--paki-field-hint-{color,font-size,font-weight}`, `--paki-field-error-{font-size,font-weight}` |
@@ -49,6 +50,14 @@ abre fora do componente e não recebe variáveis de campo.
 | Partes do dialog | `--paki-dialog-{header-padding,title-font-size,title-font-weight,body-padding,body-font-size,actions-padding,actions-gap,actions-border-width,close-size,close-color,close-hover-bg}` |
 | Page header | `--paki-page-header-{align,gap,margin-bottom,actions-gap,title-color,title-font-size,title-font-weight,title-letter-spacing,title-margin,subtitle-color,subtitle-font-size}` |
 | Module tabs | `--paki-tabs-{margin-bottom,border-color,gap,color,hover-color,active-color,indicator-color,focus-color,font-size,font-weight,tab-display,tab-min-height,tab-padding}` |
+
+## Input
+
+- `type` aceita `text`, `email`, `password`, `search`, `number`, `currency`, `tel` e `time`.
+- `readonly`, `inputmode` e `maxlength` repassam o comportamento ao campo nativo.
+- `maxlength` conta os separadores da máscara e, em formulários, também valida o controle.
+- `mask` aceita `cep`, `phone`, `cpf`, `cnpj` (só dígitos), `cnpj-alphanumeric`,
+  `card` e `card-expiry`. O controle recebe o texto formatado. A máscara não valida o conteúdo.
 
 ## Badge e dialog
 
