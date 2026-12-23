@@ -3,30 +3,38 @@
 }
 label {
   display: grid;
-  gap: 6px;
-  color: var(--color-text-faint);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  gap: var(--paki-field-label-gap, 6px);
+  color: var(--paki-field-label-color, var(--color-text-faint));
+  font-size: var(--paki-field-label-font-size, 11px);
+  font-weight: var(--paki-field-label-font-weight, 700);
+  letter-spacing: var(--paki-field-label-letter-spacing, 0.05em);
+  text-transform: var(--paki-field-label-text-transform, uppercase);
 }
 textarea {
   width: 100%;
-  min-height: 88px;
+  min-height: var(--paki-field-textarea-min-height, 88px);
   resize: vertical;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-surface);
-  color: var(--color-text-primary);
+  padding: var(--paki-field-padding-block, 10px) var(--paki-field-padding-inline, 12px);
+  border: var(--paki-field-border-width, 1px) solid
+    var(--paki-field-border-color, var(--color-border-default));
+  border-radius: var(--paki-field-radius, var(--radius-sm));
+  background: var(--paki-field-bg, var(--color-bg-surface));
+  color: var(--paki-field-color, var(--color-text-primary));
   font: inherit;
+  font-size: var(--paki-field-font-size, inherit);
+  font-weight: var(--paki-field-font-weight, inherit);
   line-height: 1.4;
 }
 textarea:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent);
+  outline: var(--paki-field-focus-outline, none);
+  border-color: var(--paki-field-focus-border-color, var(--color-accent));
+  box-shadow: var(
+    --paki-field-focus-shadow,
+    0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent)
+  );
 }
 textarea:disabled {
-  opacity: 0.6;
+  background: var(--paki-field-disabled-bg, var(--paki-field-bg, var(--color-bg-surface)));
+  color: var(--paki-field-disabled-color, var(--paki-field-color, var(--color-text-primary)));
+  opacity: var(--paki-field-disabled-opacity, 0.6);
 }

@@ -1,28 +1,50 @@
 :host {
-  border-radius: 999px;
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 600;
-  padding: 4px 8px;
+  align-items: center;
+  border: var(--paki-badge-border-width, 0) solid transparent;
+  border-radius: var(--paki-badge-radius, 999px);
+  display: var(--paki-badge-display, inline-block);
+  font-size: var(--paki-badge-font-size, 10px);
+  font-weight: var(--paki-badge-font-weight, 600);
+  gap: var(--paki-badge-gap, normal);
+  justify-content: center;
+  min-height: var(--paki-badge-min-height, auto);
+  min-width: var(--paki-badge-min-width, auto);
+  padding: var(--paki-badge-padding, 4px 8px);
   white-space: nowrap;
 }
 :host(.paki-badge--neutral) {
-  background: var(--neutral-100);
-  color: var(--color-text-secondary);
+  background: var(--paki-badge-neutral-bg, var(--neutral-100));
+  border-color: var(--paki-badge-neutral-border-color, transparent);
+  color: var(--paki-badge-neutral-color, var(--color-text-secondary));
 }
 :host(.paki-badge--success) {
-  background: color-mix(in srgb, var(--success-500) 12%, var(--color-bg-surface));
-  color: var(--success-500);
+  background: var(--paki-badge-success-bg, color-mix(in srgb, var(--success-500) 12%, var(--color-bg-surface)));
+  border-color: var(--paki-badge-success-border-color, transparent);
+  color: var(--paki-badge-success-color, var(--success-500));
 }
 :host(.paki-badge--warning) {
-  background: color-mix(in srgb, var(--warning-500) 12%, var(--color-bg-surface));
-  color: var(--warning-500);
+  background: var(--paki-badge-warning-bg, color-mix(in srgb, var(--warning-500) 12%, var(--color-bg-surface)));
+  border-color: var(--paki-badge-warning-border-color, transparent);
+  color: var(--paki-badge-warning-color, var(--warning-500));
 }
 :host(.paki-badge--danger) {
-  background: color-mix(in srgb, var(--error-500) 12%, var(--color-bg-surface));
-  color: var(--error-500);
+  background: var(--paki-badge-danger-bg, color-mix(in srgb, var(--error-500) 12%, var(--color-bg-surface)));
+  border-color: var(--paki-badge-danger-border-color, transparent);
+  color: var(--paki-badge-danger-color, var(--error-500));
 }
 :host(.paki-badge--info) {
-  background: color-mix(in srgb, var(--info-500) 12%, var(--color-bg-surface));
-  color: var(--info-500);
+  background: var(--paki-badge-info-bg, color-mix(in srgb, var(--info-500) 12%, var(--color-bg-surface)));
+  border-color: var(--paki-badge-info-border-color, transparent);
+  color: var(--paki-badge-info-color, var(--info-500));
+}
+:host(.paki-badge--primary) {
+  background: var(--paki-badge-primary-bg, var(--color-accent-tint));
+  border-color: var(--paki-badge-primary-border-color, transparent);
+  color: var(--paki-badge-primary-color, var(--color-accent));
+}
+:host(.paki-badge--outline) {
+  background: var(--paki-badge-outline-bg, transparent);
+  border: var(--paki-badge-border-width, 1px) solid
+    var(--paki-badge-outline-border-color, var(--color-border-default));
+  color: var(--paki-badge-outline-color, var(--color-text-secondary));
 }

@@ -3,13 +3,13 @@
 }
 
 label {
-  color: var(--color-text-faint);
+  color: var(--paki-field-label-color, var(--color-text-faint));
   display: grid;
-  font-size: 11px;
-  font-weight: 700;
-  gap: 6px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: var(--paki-field-label-font-size, 11px);
+  font-weight: var(--paki-field-label-font-weight, 700);
+  gap: var(--paki-field-label-gap, 6px);
+  letter-spacing: var(--paki-field-label-letter-spacing, 0.05em);
+  text-transform: var(--paki-field-label-text-transform, uppercase);
 }
 
 .paki-select__control {
@@ -17,44 +17,59 @@ label {
 }
 
 input {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-primary);
-  font-size: 14px;
-  min-height: 42px;
-  padding: 10px 36px 10px 12px;
+  background: var(--paki-field-bg, var(--color-bg-surface));
+  border: var(--paki-field-border-width, 1px) solid
+    var(--paki-field-border-color, var(--color-border-default));
+  border-radius: var(--paki-field-radius, var(--radius-sm));
+  color: var(--paki-field-color, var(--color-text-primary));
+  font-size: var(--paki-field-font-size, 14px);
+  font-weight: var(--paki-field-font-weight, inherit);
+  min-height: var(--paki-field-min-height, 42px);
+  padding: var(--paki-field-padding-block, 10px) 36px var(--paki-field-padding-block, 10px)
+    var(--paki-field-padding-inline, 12px);
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
   width: 100%;
 
   &:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent);
-    outline: none;
+    border-color: var(--paki-field-focus-border-color, var(--color-accent));
+    box-shadow: var(
+      --paki-field-focus-shadow,
+      0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent)
+    );
+    outline: var(--paki-field-focus-outline, none);
   }
 
   &:disabled {
+    background: var(--paki-field-disabled-bg, var(--paki-field-bg, var(--color-bg-surface)));
+    color: var(--paki-field-disabled-color, var(--paki-field-color, var(--color-text-primary)));
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: var(--paki-field-disabled-opacity, 0.6);
   }
 
   &[aria-invalid='true'] {
-    border-color: var(--color-error-field);
+    border-color: var(--paki-field-error-color, var(--color-error-field));
   }
 }
 
 // Mesma tipografia do erro do PakiInput (AC-009); anula o uppercase herdado do label.
 small.error {
-  color: var(--color-error-field);
+  color: var(--paki-field-error-color, var(--color-error-field));
   display: block;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--paki-field-error-font-size, var(--paki-field-hint-font-size, 11px));
+  font-weight: var(--paki-field-error-font-weight, var(--paki-field-hint-font-weight, 500));
   letter-spacing: 0;
   line-height: 1.35;
   margin: 0;
   text-transform: none;
+}
+
+// A dica do select herda a tipografia do rótulo; as variáveis permitem ajustá-la.
+small:not(.error) {
+  color: var(--paki-field-hint-color, inherit);
+  font-size: var(--paki-field-hint-font-size, smaller);
+  font-weight: var(--paki-field-hint-font-weight, inherit);
 }
 
 .paki-select__toggle {

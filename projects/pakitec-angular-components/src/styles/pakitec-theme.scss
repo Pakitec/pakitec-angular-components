@@ -129,16 +129,20 @@ input[type='file']:disabled::file-selector-button {
   opacity: 0.6;
 }
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
-  outline-offset: 2px;
+  outline: var(
+    --paki-focus-outline,
+    3px solid color-mix(in srgb, var(--color-accent) 60%, transparent)
+  );
+  outline-offset: var(--paki-focus-outline-offset, 2px);
 }
 .paki-button {
   align-items: center;
-  border: 0;
-  border-radius: var(--radius-sm);
+  border: var(--paki-button-border-width, 0) solid transparent;
+  border-radius: var(--paki-button-radius, var(--radius-sm));
   cursor: pointer;
   display: inline-flex;
-  font-weight: 700;
+  font-weight: var(--paki-button-font-weight, 700);
+  gap: var(--paki-button-gap, normal);
   justify-content: center;
   text-decoration: none;
   transition:
@@ -147,45 +151,90 @@ input[type='file']:disabled::file-selector-button {
     border-color 0.15s;
 }
 .paki-button--sm {
-  font-size: 11px;
-  min-height: 32px;
-  padding: 0 12px;
+  font-size: var(--paki-button-font-size, 11px);
+  min-height: var(--paki-button-min-height, 32px);
+  padding: var(--paki-button-padding, 0 12px);
 }
 .paki-button--md {
-  font-size: 12px;
-  min-height: 40px;
-  padding: 0 18px;
+  font-size: var(--paki-button-font-size, 12px);
+  min-height: var(--paki-button-min-height, 40px);
+  padding: var(--paki-button-padding, 0 18px);
 }
 .paki-button--lg {
-  font-size: 14px;
-  min-height: 48px;
-  padding: 0 22px;
+  font-size: var(--paki-button-font-size, 14px);
+  min-height: var(--paki-button-min-height, 48px);
+  padding: var(--paki-button-padding, 0 22px);
 }
 .paki-button--primary {
-  background: var(--color-accent);
-  color: var(--neutral-0);
-  --paki-button-content-color: var(--neutral-0);
+  background: var(--paki-button-primary-bg, var(--color-accent));
+  border-color: var(--paki-button-primary-border-color, transparent);
+  color: var(--paki-button-primary-color, var(--neutral-0));
+  --paki-button-content-color: var(--paki-button-primary-color, var(--neutral-0));
 }
 .paki-button--secondary {
-  background: var(--color-accent-tint);
-  color: var(--color-accent);
-  --paki-button-content-color: var(--color-accent);
+  background: var(--paki-button-secondary-bg, var(--color-accent-tint));
+  border-color: var(--paki-button-secondary-border-color, transparent);
+  color: var(--paki-button-secondary-color, var(--color-accent));
+  --paki-button-content-color: var(--paki-button-secondary-color, var(--color-accent));
 }
 .paki-button--outline {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border-default);
-  color: var(--color-text-primary);
-  --paki-button-content-color: var(--color-text-primary);
+  background: var(--paki-button-outline-bg, var(--color-bg-surface));
+  border: var(--paki-button-border-width, 1px) solid
+    var(--paki-button-outline-border-color, var(--color-border-default));
+  color: var(--paki-button-outline-color, var(--color-text-primary));
+  --paki-button-content-color: var(--paki-button-outline-color, var(--color-text-primary));
 }
 .paki-button--ghost {
-  background: transparent;
-  color: var(--color-accent);
-  --paki-button-content-color: var(--color-accent);
+  background: var(--paki-button-ghost-bg, transparent);
+  border-color: var(--paki-button-ghost-border-color, transparent);
+  color: var(--paki-button-ghost-color, var(--color-accent));
+  --paki-button-content-color: var(--paki-button-ghost-color, var(--color-accent));
 }
 .paki-button--danger {
-  background: var(--error-500);
-  color: var(--neutral-0);
-  --paki-button-content-color: var(--neutral-0);
+  background: var(--paki-button-danger-bg, var(--error-500));
+  border-color: var(--paki-button-danger-border-color, transparent);
+  color: var(--paki-button-danger-color, var(--neutral-0));
+  --paki-button-content-color: var(--paki-button-danger-color, var(--neutral-0));
+}
+// Sem as variaveis, o hover repete o estado normal. :where() preserva a especificidade.
+.paki-button--primary:where(:hover:not(:disabled)) {
+  background: var(--paki-button-primary-hover-bg, var(--paki-button-primary-bg, var(--color-accent)));
+  border-color: var(
+    --paki-button-primary-hover-border-color,
+    var(--paki-button-primary-border-color, transparent)
+  );
+}
+.paki-button--secondary:where(:hover:not(:disabled)) {
+  background: var(--paki-button-secondary-hover-bg, var(--paki-button-secondary-bg, var(--color-accent-tint)));
+  border-color: var(
+    --paki-button-secondary-hover-border-color,
+    var(--paki-button-secondary-border-color, transparent)
+  );
+}
+.paki-button--outline:where(:hover:not(:disabled)) {
+  background: var(--paki-button-outline-hover-bg, var(--paki-button-outline-bg, var(--color-bg-surface)));
+  border-color: var(
+    --paki-button-outline-hover-border-color,
+    var(--paki-button-outline-border-color, var(--color-border-default))
+  );
+}
+.paki-button--ghost:where(:hover:not(:disabled)) {
+  background: var(--paki-button-ghost-hover-bg, var(--paki-button-ghost-bg, transparent));
+  border-color: var(
+    --paki-button-ghost-hover-border-color,
+    var(--paki-button-ghost-border-color, transparent)
+  );
+}
+.paki-button--danger:where(:hover:not(:disabled)) {
+  background: var(--paki-button-danger-hover-bg, var(--paki-button-danger-bg, var(--error-500)));
+  border-color: var(
+    --paki-button-danger-hover-border-color,
+    var(--paki-button-danger-border-color, transparent)
+  );
+}
+.paki-button:where(:disabled) {
+  cursor: var(--paki-button-disabled-cursor, pointer);
+  opacity: var(--paki-button-disabled-opacity, 1);
 }
 .paki-button--loading {
   color: transparent;

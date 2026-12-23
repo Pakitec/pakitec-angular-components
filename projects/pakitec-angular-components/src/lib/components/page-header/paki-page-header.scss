@@ -1,22 +1,24 @@
 :host {
-  align-items: flex-end;
+  align-items: var(--paki-page-header-align, flex-end);
   display: flex;
-  gap: 16px;
+  gap: var(--paki-page-header-gap, 16px);
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: var(--paki-page-header-margin-bottom, 20px);
 }
 h1 {
-  font-size: 24px;
-  letter-spacing: -0.025em;
-  margin: 0 0 4px;
+  color: var(--paki-page-header-title-color, inherit);
+  font-size: var(--paki-page-header-title-font-size, 24px);
+  font-weight: var(--paki-page-header-title-font-weight, bold);
+  letter-spacing: var(--paki-page-header-title-letter-spacing, -0.025em);
+  margin: var(--paki-page-header-title-margin, 0 0 4px);
 }
 p {
-  color: var(--color-text-secondary);
-  font-size: 12px;
+  color: var(--paki-page-header-subtitle-color, var(--color-text-secondary));
+  font-size: var(--paki-page-header-subtitle-font-size, 12px);
   margin: 0;
 }
 .actions {
   align-items: flex-end;
   display: flex;
-  gap: 10px;
+  gap: var(--paki-page-header-actions-gap, 10px);
 }

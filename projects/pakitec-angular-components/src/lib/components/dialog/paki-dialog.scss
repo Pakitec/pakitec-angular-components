@@ -1,16 +1,32 @@
 .paki-dialog {
-  background: var(--color-bg-surface);
-  border: 0;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-dialog);
-  color: var(--color-text-primary);
-  max-height: min(90dvh, 720px);
-  max-width: min(560px, calc(100vw - 32px));
+  background: var(--paki-dialog-bg, var(--color-bg-surface));
+  border: var(--paki-dialog-border-width, 0) solid
+    var(--paki-dialog-border-color, var(--color-border-subtle));
+  border-radius: var(--paki-dialog-radius, var(--radius-lg));
+  box-shadow: var(--paki-dialog-shadow, var(--shadow-dialog));
+  color: var(--paki-dialog-color, var(--color-text-primary));
+  max-height: var(--paki-dialog-max-height, min(90dvh, 720px));
+  max-width: min(
+    var(--paki-dialog-width, 560px),
+    calc(100vw - var(--paki-dialog-viewport-margin, 32px))
+  );
   padding: 0;
   width: 100%;
 }
+.paki-dialog--sm {
+  max-width: min(
+    var(--paki-dialog-width-sm, 420px),
+    calc(100vw - var(--paki-dialog-viewport-margin, 32px))
+  );
+}
+.paki-dialog--lg {
+  max-width: min(
+    var(--paki-dialog-width-lg, 800px),
+    calc(100vw - var(--paki-dialog-viewport-margin, 32px))
+  );
+}
 .paki-dialog::backdrop {
-  background: var(--color-overlay);
+  background: var(--paki-dialog-backdrop, var(--color-overlay));
 }
 .paki-dialog[open] {
   display: flex;
@@ -18,40 +34,43 @@
 }
 .paki-dialog__header {
   align-items: center;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--paki-dialog-divider-color, var(--color-border-subtle));
   display: flex;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: var(--paki-dialog-header-padding, 16px 20px);
 }
 h2 {
-  font-size: 16px;
+  font-size: var(--paki-dialog-title-font-size, 16px);
+  font-weight: var(--paki-dialog-title-font-weight, bold);
   margin: 0;
 }
 .paki-dialog__close {
   background: transparent;
   border: 0;
   border-radius: var(--radius-sm);
-  color: var(--color-text-secondary);
+  color: var(--paki-dialog-close-color, var(--color-text-secondary));
   cursor: pointer;
   font-size: 22px;
-  height: 36px;
+  height: var(--paki-dialog-close-size, 36px);
   line-height: 1;
-  width: 36px;
+  width: var(--paki-dialog-close-size, 36px);
 }
 .paki-dialog__close:hover {
-  background: var(--color-accent-tint);
+  background: var(--paki-dialog-close-hover-bg, var(--color-accent-tint));
 }
 .paki-dialog__body {
-  font-size: 14px;
+  font-size: var(--paki-dialog-body-font-size, 14px);
   overflow: auto;
-  padding: 20px;
+  padding: var(--paki-dialog-body-padding, 20px);
 }
 .paki-dialog__actions {
+  border-top: var(--paki-dialog-actions-border-width, 0) solid
+    var(--paki-dialog-divider-color, var(--color-border-subtle));
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--paki-dialog-actions-gap, 8px);
   justify-content: flex-end;
-  padding: 0 20px 20px;
+  padding: var(--paki-dialog-actions-padding, 0 20px 20px);
 }
 .paki-dialog__actions:empty {
   display: none;

@@ -1,6 +1,9 @@
 <dialog
   #dialog
   class="paki-dialog"
+  [class.paki-dialog--sm]="size() === 'sm'"
+  [class.paki-dialog--lg]="size() === 'lg'"
+  [attr.closedby]="blocking() ? 'none' : null"
   [attr.aria-label]="heading()"
   (close)="onNativeClose()"
   (cancel)="onCancel($event)"
@@ -8,10 +11,18 @@
 >
   <header class="paki-dialog__header">
     <h2>{{ heading() }}</h2>
-    @if (!persistent()) {
+    @if (!persistent() && !blocking()) {
       <button type="button" class="paki-dialog__close" [attr.aria-label]="closeLabel()" (click)="close()">×</button>
     }
   </header>
   <div class="paki-dialog__body"><ng-content /></div>
-  <footer class="paki-dialog__actions"><ng-content select="[pakiDialogActions]" /></footer>
+  <footer class="paki-dialog__actions">
+    <ng-content select="[pakiDialogActions]" />
+    @if (confirmLabel()) {
+      @if (!blocking()) {
+        <button pakiButton type="button" variant="ghost" class="paki-dialog__cancel" (click)="close()">{{ cancelLabel() }}</button>
+      }
+      <button pakiButton type="button" class="paki-dialog__confirm" [variant]="confirmVariant()" (click)="confirm()">{{ confirmLabel() }}</button>
+    }
+  </footer>
 </dialog>
