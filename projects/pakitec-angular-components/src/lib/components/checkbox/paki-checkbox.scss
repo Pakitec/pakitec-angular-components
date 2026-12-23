@@ -1,0 +1,25 @@
+:host {
+  display: inline-block;
+  min-width: 0;
+}
+label {
+  align-items: center;
+  color: var(--paki-checkbox-label-color, var(--color-text-primary));
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--paki-checkbox-font-size, 14px);
+  gap: 8px;
+  min-height: var(--paki-checkbox-min-height, 32px);
+  overflow-wrap: anywhere;
+}
+input {
+  accent-color: var(--paki-checkbox-color, var(--color-accent));
+  flex: none;
+  height: 18px;
+  margin: 0;
+  width: 18px;
+}
+label:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

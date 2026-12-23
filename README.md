@@ -89,3 +89,11 @@ O toolbar do Storybook permite alternar entre os temas claro e escuro.
 - Switch
 - Textarea
 - Timeline
+- Icon (ícones SVG de traço, catálogo `PAKI_ICONS`)
+- Icon button
+- Checkbox
+- Radio group
+- Swatch picker (escolha de cor por amostras)
+- Alert
+- Spinner
+- Steps

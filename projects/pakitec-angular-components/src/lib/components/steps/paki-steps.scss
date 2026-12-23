@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+ol {
+  display: grid;
+  gap: 4px;
+  grid-auto-columns: minmax(min-content, 1fr);
+  grid-auto-flow: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  border-top: 4px solid var(--paki-steps-track-color, var(--color-border-default));
+  color: var(--paki-steps-color, var(--color-text-secondary));
+  font-size: var(--paki-steps-font-size, 11px);
+  font-weight: 600;
+  padding-top: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+li.done {
+  border-top-color: var(--paki-steps-active-color, var(--color-accent));
+}
+li[aria-current] {
+  border-top-color: var(--paki-steps-active-color, var(--color-accent));
+  color: var(--paki-steps-active-color, var(--color-accent));
+  font-weight: 700;
+}

@@ -1,0 +1,31 @@
+:host {
+  display: inline-flex;
+}
+i {
+  animation: paki-spin 1s linear infinite;
+  border: var(--paki-spinner-width, 4px) solid
+    var(--paki-spinner-track-color, var(--color-border-default));
+  border-radius: 50%;
+  border-top-color: var(--paki-spinner-color, var(--color-accent));
+  height: var(--paki-spinner-size, 40px);
+  width: var(--paki-spinner-size, 40px);
+}
+// Visível só para leitores de tela.
+span {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+@keyframes paki-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  i {
+    animation: none;
+  }
+}
