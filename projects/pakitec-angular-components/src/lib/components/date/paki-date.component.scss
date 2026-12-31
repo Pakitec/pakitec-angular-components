@@ -3,38 +3,45 @@
 }
 
 label {
-  color: var(--color-text-faint);
+  color: var(--paki-field-label-color, var(--color-text-faint));
   display: grid;
-  font-size: 11px;
-  font-weight: 700;
-  gap: 6px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: var(--paki-field-label-font-size, 11px);
+  font-weight: var(--paki-field-label-font-weight, 700);
+  gap: var(--paki-field-label-gap, 6px);
+  letter-spacing: var(--paki-field-label-letter-spacing, 0.05em);
+  text-transform: var(--paki-field-label-text-transform, uppercase);
 }
 
 input {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-primary);
+  background: var(--paki-field-bg, var(--color-bg-surface));
+  border: var(--paki-field-border-width, 1px) solid
+    var(--paki-field-border-color, var(--color-border-default));
+  border-radius: var(--paki-field-radius, var(--radius-sm));
+  color: var(--paki-field-color, var(--color-text-primary));
   cursor: pointer;
-  font-size: 14px;
-  min-height: 42px;
-  padding: 10px 12px;
+  font-size: var(--paki-field-font-size, 14px);
+  font-weight: var(--paki-field-font-weight, inherit);
+  min-height: var(--paki-field-min-height, 42px);
+  padding: var(--paki-field-padding-block, 10px) var(--paki-field-padding-inline, 12px);
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
   width: 100%;
 
   &:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent);
-    outline: none;
+    border-color: var(--paki-field-focus-border-color, var(--color-accent));
+    box-shadow: var(
+      --paki-field-focus-shadow,
+      0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent)
+    );
+    outline: var(--paki-field-focus-outline, none);
   }
 
   &:disabled {
+    background: var(--paki-field-disabled-bg, var(--paki-field-bg, var(--color-bg-surface)));
+    color: var(--paki-field-disabled-color, var(--paki-field-color, var(--color-text-primary)));
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: var(--paki-field-disabled-opacity, 0.6);
   }
 }
 

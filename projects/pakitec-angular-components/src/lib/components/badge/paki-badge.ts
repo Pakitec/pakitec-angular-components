@@ -1,5 +1,13 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-export type PakiBadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+/** `primary` usa a cor de destaque; `outline` é a neutra com borda e fundo transparente. */
+export type PakiBadgeTone =
+  | 'neutral'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info'
+  | 'primary'
+  | 'outline';
 @Component({
   selector: 'paki-badge',
   template: '<ng-content />',

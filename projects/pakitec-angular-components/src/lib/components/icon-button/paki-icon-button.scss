@@ -1,0 +1,26 @@
+:host {
+  align-items: center;
+  background: var(--paki-icon-button-bg, transparent);
+  border: 1px solid transparent;
+  border-radius: var(--paki-icon-button-radius, var(--radius-sm));
+  color: var(--paki-icon-button-color, var(--color-text-secondary));
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: var(--paki-icon-button-size, 40px);
+  justify-content: center;
+  padding: 0;
+  text-decoration: none;
+  width: var(--paki-icon-button-size, 40px);
+}
+:host(:hover:not(:disabled)) {
+  background: var(--paki-icon-button-hover-bg, var(--color-accent-tint));
+  color: var(--paki-icon-button-hover-color, var(--color-accent));
+}
+:host(.paki-icon-button--bordered) {
+  border-color: var(--paki-icon-button-border-color, var(--color-border-default));
+}
+:host(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

@@ -1,0 +1,106 @@
+<a
+  class="paki-app-shell__skip"
+  [attr.href]="'#' + contentId()"
+  [inert]="menuOpen()"
+  (click)="skipToContent($event)"
+  >{{ skipLabel() }}</a
+>
+
+<div
+  class="paki-app-shell__veil"
+  [class.paki-app-shell__veil--open]="menuOpen()"
+  aria-hidden="true"
+  (click)="closeMenu()"
+></div>
+
+<aside
+  class="paki-app-shell__side"
+  [class.paki-app-shell__side--open]="menuOpen()"
+  id="paki-app-shell-menu"
+>
+  <div class="paki-app-shell__side-inner">
+    <div class="paki-app-shell__side-top">
+      <a
+        class="paki-app-shell__brand"
+        [routerLink]="brandRoute()"
+        [attr.aria-current]="path() === brandRoute() ? 'page' : null"
+        (click)="closeMenu()"
+      >
+        @if (brandImage()) {
+          <img [src]="brandImage()" alt="" width="32" height="32" />
+        }
+        <span>{{ brand() }}</span>
+      </a>
+      <button
+        #closeButton
+        pakiIconButton
+        class="paki-app-shell__drawer-only"
+        icon="fechar"
+        [label]="closeMenuLabel()"
+        (click)="closeMenu()"
+      ></button>
+    </div>
+
+    <nav class="paki-app-shell__menu" [attr.aria-label]="menuLabel()">
+      @for (item of items(); track $index) {
+        @if ('group' in item) {
+          <p class="paki-app-shell__group">{{ item.group }}</p>
+        } @else if ('divider' in item) {
+          <hr />
+        } @else {
+          <a
+            [routerLink]="item.route"
+            [attr.aria-current]="isCurrent(item) ? 'page' : null"
+            (click)="closeMenu()"
+          >
+            @if (item.icon) {
+              <paki-icon [name]="item.icon" />
+            }
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      }
+    </nav>
+
+    @if (accountName() || accountDetail()) {
+      <div class="paki-app-shell__account">
+        <div>
+          <strong>{{ accountName() }}</strong>
+          <small [attr.title]="accountDetail()">{{ accountDetail() }}</small>
+        </div>
+        <button pakiIconButton icon="sair" [label]="logoutLabel()" (click)="onLogout()"></button>
+      </div>
+    }
+    @if (footnote()) {
+      <p class="paki-app-shell__footnote">{{ footnote() }}</p>
+    }
+    <ng-content select="[pakiShellMenuFooter]" />
+  </div>
+</aside>
+
+<div class="paki-app-shell__main" [inert]="menuOpen()">
+  <header class="paki-app-shell__header">
+    <button
+      #openButton
+      pakiIconButton
+      class="paki-app-shell__drawer-only"
+      icon="menu"
+      [label]="openMenuLabel()"
+      aria-controls="paki-app-shell-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="openMenu()"
+    ></button>
+    <div class="paki-app-shell__heading">
+      @if (heading()) {
+        <h1>{{ heading() }}</h1>
+      }
+      @if (subheading()) {
+        <p>{{ subheading() }}</p>
+      }
+    </div>
+    <ng-content select="[pakiShellActions]" />
+  </header>
+  <main #content class="paki-app-shell__content" [id]="contentId()" tabindex="-1">
+    <ng-content />
+  </main>
+</div>

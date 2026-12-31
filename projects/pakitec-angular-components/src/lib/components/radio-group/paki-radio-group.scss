@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+legend {
+  color: var(--paki-field-label-color, var(--color-text-secondary));
+  font-size: var(--paki-field-label-font-size, 12px);
+  font-weight: var(--paki-field-label-font-weight, 600);
+  margin-bottom: 4px;
+  padding: 0;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+label {
+  align-items: center;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--paki-radio-font-size, 14px);
+  gap: 8px;
+  min-height: var(--paki-radio-min-height, 32px);
+  overflow-wrap: anywhere;
+}
+input {
+  accent-color: var(--paki-radio-color, var(--color-accent));
+  flex: none;
+  height: 18px;
+  margin: 0;
+  width: 18px;
+}
+label:has(input:disabled),
+fieldset:disabled label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

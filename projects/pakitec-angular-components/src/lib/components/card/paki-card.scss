@@ -1,10 +1,12 @@
 :host {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  background: var(--paki-card-bg, var(--color-bg-surface));
+  border: var(--paki-card-border-width, 1px) solid
+    var(--paki-card-border-color, var(--color-border-subtle));
+  border-radius: var(--paki-card-radius, var(--radius-md));
+  box-shadow: var(--paki-card-shadow, var(--shadow-card));
   display: block;
   overflow: hidden;
+  padding: var(--paki-card-padding, 0);
 }
 :host(.paki-card--flat) {
   box-shadow: none;

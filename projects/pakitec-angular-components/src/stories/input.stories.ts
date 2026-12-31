@@ -25,3 +25,27 @@ export const InvalidNoMessage: Story = {
     template: '<paki-input [label]="label" [placeholder]="placeholder" [type]="type" [invalid]="invalid" [(ngModel)]="text" />',
   }),
 };
+
+/** Máscaras de CNPJ alfanumérico, cartão e validade. */
+export const Masks: Story = {
+  render: () => ({
+    props: { cnpj: '', card: '', expiry: '' },
+    template: `
+      <paki-input label="CNPJ da empresa" mask="cnpj-alphanumeric" [(ngModel)]="cnpj" />
+      <paki-input label="Número do cartão" mask="card" autocomplete="cc-number" [(ngModel)]="card" />
+      <paki-input label="Validade (MM/AA)" mask="card-expiry" autocomplete="cc-exp" [(ngModel)]="expiry" />
+    `,
+  }),
+};
+
+/** Somente leitura, telefone e hora. */
+export const ReadonlyTelAndTime: Story = {
+  render: () => ({
+    props: { document: '00.000.000/0000-00', phone: '', time: '08:00' },
+    template: `
+      <paki-input label="Documento" readonly hint="Somente leitura." [(ngModel)]="document" />
+      <paki-input label="Celular" type="tel" mask="phone" [(ngModel)]="phone" />
+      <paki-input label="Hora" type="time" [(ngModel)]="time" />
+    `,
+  }),
+};

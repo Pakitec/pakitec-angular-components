@@ -1,0 +1,269 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.paki-app-shell__skip {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+
+  &:focus {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    clip-path: none;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    height: auto;
+    left: 8px;
+    padding: 10px 16px;
+    top: 8px;
+    width: auto;
+    z-index: 30;
+  }
+}
+
+.paki-app-shell__side {
+  background: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border-default);
+  flex: none;
+  width: var(--paki-shell-menu-width, 248px);
+}
+
+.paki-app-shell__side-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 16px 12px;
+  position: sticky;
+  top: 0;
+}
+
+.paki-app-shell__side-top {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 4px 8px 16px;
+}
+
+.paki-app-shell__brand {
+  align-items: center;
+  color: var(--color-text-primary);
+  display: flex;
+  font-size: 18px;
+  font-weight: 800;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+
+  img {
+    flex: none;
+    object-fit: contain;
+  }
+}
+
+.paki-app-shell__menu {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 2px;
+
+  a {
+    align-items: center;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    display: flex;
+    font-weight: 600;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 12px;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current] {
+    background: var(--color-accent-tint);
+    color: var(--paki-shell-menu-active-color, var(--color-accent));
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-border-default);
+    margin: 8px 0;
+    width: 100%;
+  }
+}
+
+.paki-app-shell__group {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  padding: 16px 12px 6px;
+  text-transform: uppercase;
+}
+
+.paki-app-shell__account {
+  align-items: center;
+  border-top: 1px solid var(--color-border-default);
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 4px 0;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    color: var(--color-text-secondary);
+    display: block;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.paki-app-shell__footnote {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  margin: 0;
+  padding: 8px 4px;
+}
+
+.paki-app-shell__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paki-app-shell__header {
+  align-items: center;
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border-default);
+  display: flex;
+  gap: 12px;
+  min-height: var(--paki-shell-header-height, 72px);
+  padding: 12px 24px;
+}
+
+.paki-app-shell__heading {
+  flex: 1;
+  min-width: 0;
+
+  h1,
+  p {
+    line-height: 1.3;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+}
+
+.paki-app-shell__content {
+  min-width: 0;
+  padding: 16px 24px 32px;
+}
+
+// Dois níveis para vencer o `display` do próprio botão de ícone.
+:host .paki-app-shell__drawer-only,
+.paki-app-shell__veil {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .paki-app-shell__side {
+    bottom: 0;
+    left: 0;
+    max-width: calc(100vw - 48px);
+    position: fixed;
+    top: 0;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s,
+      visibility 0.2s;
+    visibility: hidden;
+    z-index: 20;
+  }
+
+  // Sem transição de visibilidade ao abrir: o botão fechar precisa receber o foco de imediato.
+  .paki-app-shell__side.paki-app-shell__side--open {
+    transform: none;
+    transition: transform 0.2s;
+    visibility: visible;
+  }
+
+  .paki-app-shell__veil.paki-app-shell__veil--open {
+    background: rgb(11 13 18 / 60%);
+    display: block;
+    inset: 0;
+    position: fixed;
+    z-index: 10;
+  }
+
+  // Dois níveis de classe para vencer o `display` do próprio botão de ícone.
+  :host .paki-app-shell__drawer-only {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .paki-app-shell__header {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .paki-app-shell__heading h1 {
+    font-size: 16px;
+  }
+
+  .paki-app-shell__content {
+    padding: 12px 12px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paki-app-shell__side,
+  .paki-app-shell__side.paki-app-shell__side--open {
+    transition: none;
+  }
+}
+
+@media print {
+  .paki-app-shell__side,
+  .paki-app-shell__header,
+  .paki-app-shell__veil {
+    display: none !important;
+  }
+
+  .paki-app-shell__content {
+    padding: 0;
+  }
+}
