@@ -13,12 +13,27 @@ class Host {
 
 describe('PakiDialog', () => {
   // O jsdom não implementa showModal/close; este stub reproduz o comportamento do navegador.
+  // O builder usa isolate: false, então outros specs do mesmo worker recebem este protótipo.
+  const originals = (['showModal', 'close'] as const).map(
+    (name) => [name, Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name)] as const,
+  );
+
   beforeEach(() => {
     HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) { this.setAttribute('open', ''); };
     HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
       this.removeAttribute('open');
       this.dispatchEvent(new Event('close'));
     };
+  });
+
+  afterEach(() => {
+    for (const [name, descriptor] of originals) {
+      if (descriptor) {
+        Object.defineProperty(HTMLDialogElement.prototype, name, descriptor);
+      } else {
+        Reflect.deleteProperty(HTMLDialogElement.prototype, name);
+      }
+    }
   });
 
   async function setup() {
