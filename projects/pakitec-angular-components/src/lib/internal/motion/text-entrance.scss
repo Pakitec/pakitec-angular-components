@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+// Sem kerning e ligaduras, o texto simples ocupa o mesmo espaço que as letras separadas.
+:host(.paki-text--letter) {
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+:host(.paki-text--pending) {
+  opacity: 0;
+}
+
+// Oculto na tela, mas disponível ao leitor de tela.
+.paki-text__full--hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+// A palavra só quebra por dentro quando é mais larga que a linha.
+.paki-text__word {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.paki-text__part {
+  display: inline-block;
+}

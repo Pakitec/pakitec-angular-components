@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  // Mantém a decoração atrás do conteúdo e à frente do fundo do host.
+  isolation: isolate;
+  position: relative;
+}
+
+.paki-particles__canvas {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+}
+
+@media (forced-colors: active), print {
+  .paki-particles__canvas {
+    display: none;
+  }
+}

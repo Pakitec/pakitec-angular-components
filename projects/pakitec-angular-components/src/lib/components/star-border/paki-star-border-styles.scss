@@ -1,0 +1,75 @@
+@property --paki-star-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+// A classe repetida vence regras da aplicação para os filhos do elemento, como `.card > span`.
+.paki-star-border.paki-star-border {
+  display: none;
+}
+
+// Sem máscara, o `span` cobriria o conteúdo. Nesse caso, o elemento fica original.
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .paki-star-border.paki-star-border {
+    background: var(--paki-star-border-color, var(--color-accent, #4f46e5));
+    border: 0;
+    border-radius: inherit;
+    box-sizing: border-box;
+    display: block;
+    height: auto;
+    inset: var(--paki-star-border-inset, 0);
+    margin: 0;
+    // Versão estática: borda parada e discreta.
+    opacity: 0.4;
+    padding: var(--paki-star-border-thickness, 2px);
+    pointer-events: none;
+    position: absolute;
+    width: auto;
+    // Mantém só o anel: o miolo é subtraído do fundo.
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .paki-star-border.paki-star-border--animated {
+    animation: paki-star-border-turn var(--paki-star-border-duration, 6000ms) linear
+      var(--paki-star-border-delay, 0ms) infinite;
+    animation-play-state: paused;
+    background: conic-gradient(
+      from var(--paki-star-border-angle),
+      transparent 0 70%,
+      var(--paki-star-border-color, var(--color-accent, #4f46e5)) 92%,
+      transparent
+    );
+    opacity: 1;
+  }
+
+  .paki-star-border.paki-star-border--running {
+    animation-play-state: running;
+  }
+
+  // Um `fieldset` desabilitado não muda atributos do botão; só o CSS percebe.
+  :disabled > .paki-star-border.paki-star-border {
+    animation: none;
+    background: var(--paki-star-border-color, var(--color-accent, #4f46e5));
+    opacity: 0.4;
+  }
+}
+
+@keyframes paki-star-border-turn {
+  to {
+    --paki-star-border-angle: 360deg;
+  }
+}
+
+@media (forced-colors: active), print {
+  .paki-star-border.paki-star-border {
+    display: none;
+  }
+}

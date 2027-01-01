@@ -1,0 +1,28 @@
+// As duas camadas ocupam a mesma célula: a largura já reserva o valor final.
+:host {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.paki-count-up__value,
+.paki-count-up__live {
+  grid-area: 1 / 1;
+}
+
+// Transparente, o valor final continua disponível ao leitor de tela.
+:host(.paki-count-up--live) .paki-count-up__value {
+  opacity: 0;
+}
+
+@media print {
+  :host(.paki-count-up--live) .paki-count-up__value {
+    opacity: 1;
+  }
+
+  .paki-count-up__live {
+    display: none;
+  }
+}

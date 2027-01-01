@@ -1,0 +1,58 @@
+// Cor de destaque de texto: mantém o contraste no tema escuro.
+$highlight: 'color-mix(in srgb, var(--color-accent, #4f46e5) 80%, var(--color-text-primary, #12131a))';
+
+:host {
+  color: var(--color-accent, #4f46e5);
+  color: #{$highlight};
+  display: block;
+}
+
+// O bloco único faz o gradiente cobrir todas as linhas de um texto longo.
+.paki-gradient__text {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .paki-gradient__text {
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      var(
+        --paki-gradient-stops,
+        #{$highlight},
+        var(--color-info-text, #155e75),
+        #{$highlight}
+      )
+    );
+    background-size: 200% 100%;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+:host(.paki-gradient--animated) .paki-gradient__text {
+  animation: paki-gradient-move var(--paki-gradient-duration, 8000ms) linear
+    var(--paki-gradient-delay, 0ms) infinite;
+  animation-play-state: paused;
+}
+
+:host(.paki-gradient--running) .paki-gradient__text {
+  animation-play-state: running;
+}
+
+// Com o fundo em 200%, deslocar 200% percorre um ciclo inteiro.
+@keyframes paki-gradient-move {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@media (forced-colors: active), print {
+  .paki-gradient__text {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

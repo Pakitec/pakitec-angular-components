@@ -1,0 +1,85 @@
+@use 'sass:list';
+
+:host {
+  display: block;
+  // Mantém a decoração atrás do conteúdo e à frente do fundo do host.
+  isolation: isolate;
+  position: relative;
+}
+
+// A opacidade do grupo limita a decoração, mesmo onde as luzes se sobrepõem.
+.paki-aurora__background {
+  border-radius: inherit;
+  inset: 0;
+  opacity: var(--paki-aurora-intensity, 0.15);
+  // Recorta as luzes: evita rolagem e não mostra nada em área sem altura.
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.paki-aurora__light {
+  background: radial-gradient(closest-side, var(--paki-aurora-light), transparent);
+  height: 130%;
+  position: absolute;
+  width: 70%;
+}
+
+$lights: (
+  1: ('var(--color-accent, #4f46e5)', -30%, -15%),
+  2: ('var(--info-500, #0891b2)', -10%, 45%),
+  3: ('var(--color-accent-tint, #eef0ff)', 10%, 15%),
+  4: ('var(--color-accent, #4f46e5)', 20%, 55%),
+  5: ('var(--info-500, #0891b2)', 15%, -20%),
+);
+
+@each $index, $light in $lights {
+  .paki-aurora__light:nth-child(#{$index}) {
+    --paki-aurora-light: var(--paki-aurora-color-#{$index}, #{list.nth($light, 1)});
+    top: list.nth($light, 2);
+    left: list.nth($light, 3);
+  }
+}
+
+// Só `transform` é animado, para não recalcular os gradientes a cada quadro.
+:host(.paki-aurora--animated) .paki-aurora__light {
+  animation: paki-aurora-drift var(--paki-aurora-duration, 12000ms) ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+// Fases e sentidos diferentes dão o aspecto fluido.
+@for $index from 2 through 5 {
+  :host(.paki-aurora--animated) .paki-aurora__light:nth-child(#{$index}) {
+    animation-delay: calc(var(--paki-aurora-duration, 12000ms) * #{($index - 1) * -0.2});
+  }
+}
+
+:host(.paki-aurora--animated) .paki-aurora__light:nth-child(even) {
+  animation-direction: reverse;
+}
+
+:host(.paki-aurora--running) .paki-aurora__light {
+  animation-play-state: running;
+}
+
+@keyframes paki-aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate3d(30%, 10%, 0) scale(1.2);
+  }
+
+  66% {
+    transform: translate3d(-20%, 18%, 0) scale(0.85);
+  }
+}
+
+@media (forced-colors: active), print {
+  .paki-aurora__background {
+    display: none;
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "runner": "claude",
+  "evidence": [
+    {
+      "criteriaId": "AC-044",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-044-toast-dialogo-modal-light-1280x720.png",
+      "mimeType": "image/png",
+      "size": 24243,
+      "sha256": "57bb442925ac157b2287480496ee119dd821fa5ef963bec3912512943891da8e",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-001",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-001-splittext-meio-1280x720.png",
+      "mimeType": "image/png",
+      "size": 13500,
+      "sha256": "6576177c9767ee3386049788dfc9834b4b5dfcf735511cc1dd63c716116a4f4f",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-001",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-001-splittext-final-1280x720.png",
+      "mimeType": "image/png",
+      "size": 15156,
+      "sha256": "31a337805c236d5817feeb938c780303f7f83fdb2786661765f689d10164a9b2",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-003",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-003-blurtext-meio-1280x720.png",
+      "mimeType": "image/png",
+      "size": 18405,
+      "sha256": "5ce0932390d0666b56adaa0102db3cca7ad09e1fd9eed0b70314f003156b0ffa",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-003",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-003-blurtext-final-1280x720.png",
+      "mimeType": "image/png",
+      "size": 16352,
+      "sha256": "7b89a06522e88880d5208c5e3f29b20472126334038cbf085248a18bab8c3d84",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-005",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-005-shinytext-brilho-1280x720.png",
+      "mimeType": "image/png",
+      "size": 17911,
+      "sha256": "a06d5e2021a935ad92a5aa5c8a095aa5db7612bc64824250c1b8caa539623b4f",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-007",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-007-gradienttext-instante-1-1280x720.png",
+      "mimeType": "image/png",
+      "size": 21282,
+      "sha256": "e5297a54c2cf1b6edbb6e6333f2ae868600df41e3ed31fc5d9fb64d6141f488d",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-007",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-007-gradienttext-instante-2-1280x720.png",
+      "mimeType": "image/png",
+      "size": 21249,
+      "sha256": "1ac89c0a5f2bcb2c98bce2687a69208bd9d7bb436db8d0bbe0656f82f6e30cfc",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-009",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-009-countup-final-1280x720.png",
+      "mimeType": "image/png",
+      "size": 9203,
+      "sha256": "20f213908d19d8013ed6051b4ace5edb07c94ca7d2e926ec4ddd6799da4652dd",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-012",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-012-reveal-meio-1280x720.png",
+      "mimeType": "image/png",
+      "size": 13632,
+      "sha256": "6731dc1b159f4b71c8b8390461ead72582719b5d5044f0c98ecfbe52f481aaf1",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-012",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-012-reveal-final-1280x720.png",
+      "mimeType": "image/png",
+      "size": 13894,
+      "sha256": "12c0ea557d0c6914b91bdbb2479bbdbdf7322494bf47c4e661cb2a05cbee208c",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-014",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-014-spotlight-cursor-esquerda-1280x720.png",
+      "mimeType": "image/png",
+      "size": 36724,
+      "sha256": "8400a6b4af2b528067579054e0bf4a760c13c89911be71ee1a48db370633aa93",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-014",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-014-spotlight-cursor-direita-1280x720.png",
+      "mimeType": "image/png",
+      "size": 38203,
+      "sha256": "9c7c5804ee98edd323c98d0e78be766a7061299174cdfaeedabe9f0901dab27d",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-016",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-016-magnet-deslocado-1280x720.png",
+      "mimeType": "image/png",
+      "size": 13627,
+      "sha256": "dd5d0ca775cd2d72d2862fc78d84ca4e2a0f27fd1c0af102948de75543627040",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-018",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-018-tiltedcard-inclinado-1280x720.png",
+      "mimeType": "image/png",
+      "size": 48793,
+      "sha256": "db2ea94d61070b87a1dc0d0bc4229e653ebf7f7fa21d521d815d32f55350a5f8",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-020",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-020-starborder-canto-1280x720.png",
+      "mimeType": "image/png",
+      "size": 14985,
+      "sha256": "afdd2a2d54e0afb597aad09d4911fef6e9b649ce4147c7ae1e33654918463af0",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-020",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-020-starborder-base-1280x720.png",
+      "mimeType": "image/png",
+      "size": 14106,
+      "sha256": "65cebc46445ae57102f8c3b65d1ac4d795f3bb614521fa261003569a112d8ad7",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-022",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-022-aurora-light-1280x720.png",
+      "mimeType": "image/png",
+      "size": 97160,
+      "sha256": "370fad3d0380ba65fd7f11d1e0894d1502282942ef8f40254e6f4f965bdbecd2",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-022",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-022-aurora-dark-1280x720.png",
+      "mimeType": "image/png",
+      "size": 85748,
+      "sha256": "6d27d8f71dd684c68505271d10b13d501fce3e68603097f13bcdb09f3ab544d3",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-024",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-024-particles-light-1280x720.png",
+      "mimeType": "image/png",
+      "size": 18223,
+      "sha256": "246484d047973a5279e8294e0c2cdf3dc7faaeb456b7fb9e4bf5feb7113c67f8",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-027",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-027-movimento-reduzido-light-1280x720.png",
+      "mimeType": "image/png",
+      "size": 115387,
+      "sha256": "76c98e3158c197945b18899653af2a922bf0a713f4483cf9d2919875f0e26a62",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-036",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-036-contraste-light-1280x720.png",
+      "mimeType": "image/png",
+      "size": 106106,
+      "sha256": "9bf51f087cfc1cf9e2a908e942e43024953aef43b3cd9cd0db5bc376ab5fe02c",
+      "containsSensitiveData": false
+    },
+    {
+      "criteriaId": "AC-036",
+      "kind": "official",
+      "status": "pass",
+      "viewport": "1280x720",
+      "file": "SCRUM-3880-AC-036-contraste-dark-1280x720.png",
+      "mimeType": "image/png",
+      "size": 98484,
+      "sha256": "2874c03d57b6970425054006b2b203cfd18eada637ed3114ddc43b67e5107808",
+      "containsSensitiveData": false
+    }
+  ]
+}

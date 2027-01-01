@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 2,
+  "issueKey": "SCRUM-3880",
+  "runId": "b7b8a9cd-5ed6-4cec-8800-84432d32ddd9",
+  "planRevision": 2,
+  "workspacePath": "/Volumes/External HD/Projetos/pakitec/pakitec-angular-components",
+  "phase": "BUILD_COMPLETED",
+  "lastStablePhase": "BUILD_COMPLETED",
+  "mode": "full",
+  "modeReason": "12 itens novos (mais de 3 arquivos de producao), dependencias novas de desenvolvimento e requisito visual",
+  "jira": {
+    "profileId": "pakitec",
+    "projectKey": "SCRUM"
+  },
+  "refinement": {
+    "verdict": "PASS",
+    "issueHash": "fae5b5af8766163cf9b49f5eadcbe80f568c1961022e48c81f408223b2076566",
+    "checkedAt": "2026-12-31T18:39:50Z",
+    "warnings": [
+      "W1: build so comeca apos o Leo aprovar a tabela de comportamento por item.",
+      "W2: estados e limites (texto vazio/longo, valor invalido ou alterado, redimensionamento, toque, sem suporte) ficam na tabela; conteudo sempre legivel.",
+      "W3: spec fixa limites verificaveis de desempenho (maximo de particulas, pausa fora da tela).",
+      "W4: animacoes continuas desativaveis; contraste legivel; nada pisca.",
+      "W5: criterios visuais AC-* declarados.",
+      "W6: dependencias pesadas = three, OGL, GSAP, Motion e React.",
+      "W7: campo de historia de usuario esta so com o modelo; vale a descricao.",
+      "W8: o Leo aprova e mescla o PR antecipado da correcao.",
+      "W9: se o criterio 9 falhar, parar e consultar o Leo antes de alterar o componente de toast.",
+      "W10: a aprovacao da tabela de comportamento nao e pre-condicao da TASK-012."
+    ],
+    "hashMethod": "SHA-256 das secoes Resumo, Descricao e Criterios do issue.md, sem espacos nas pontas"
+  },
+  "hashes": {
+    "issue": "fae5b5af8766163cf9b49f5eadcbe80f568c1961022e48c81f408223b2076566",
+    "assetsManifest": "54680b7ecd3cdb7c7fbc5b26efd99faa3a5af849bb9b466dfc855af92abbf4d7",
+    "spec": "bab7e5235f1c2cfe87ac18ae84d1cda342a8ea58e8ef0c43d449416e3fa63c33",
+    "checklist": "044332c9314a21d2c7779adc62bec40a060ad4e54ab6ece65939da00c63413bc",
+    "research": "35d2da95c4fb865fb5eec6ce605da70f2c71005c2b9cee4abac52438089a7c93",
+    "plan": "034f60636282c5b673d072e9136748915d1240abb86498d6d68d5a8ca237456c",
+    "tasks": "de44389b8b63a2c824b70482323077e1f0a94428b0f03b68ad11a3a085a9651e"
+  },
+  "subtasks": {
+    "SPEC": {
+      "issueKey": "SCRUM-3881",
+      "status": "done",
+      "owner": "sdd-spec-writer",
+      "startedAt": "2026-12-31T18:20:33Z",
+      "finishedAt": "2026-12-31T18:23:38Z",
+      "observation": "Spec e checklist aprovados; tabela de comportamento aguarda o Leo antes do build."
+    },
+    "RESEARCH": {
+      "issueKey": "SCRUM-3882",
+      "status": "done",
+      "owner": "sdd-researcher",
+      "startedAt": "2026-12-31T18:23:38Z",
+      "finishedAt": "2026-12-31T18:27:47Z",
+      "observation": "Pesquisa aprovada. SSR/hidratacao a provar na primeira tarefa; platform-server 22.1.3 exato."
+    },
+    "PLAN": {
+      "issueKey": "SCRUM-3883",
+      "status": "done",
+      "owner": "sdd-planner",
+      "startedAt": "2026-12-31T18:28:22Z",
+      "finishedAt": "2026-12-31T18:32:00Z",
+      "observation": "Plano e 11 tarefas aprovados; build depende da aprovacao do Leo da tabela de comportamento."
+    },
+    "TASK-001": {
+      "issueKey": "SCRUM-3884",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T21:27:29Z",
+      "finishedAt": "2026-12-31T22:00:33Z",
+      "observation": "Base comum e prova de SSR/hidratação OK; 243/243."
+    },
+    "TASK-002": {
+      "issueKey": "SCRUM-3885",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:00:33Z",
+      "finishedAt": "2026-12-31T22:04:15Z",
+      "observation": "SplitText e BlurText; 310/310 e build OK. Classe base e SCSS compartilhados (desvio aceito)."
+    },
+    "TASK-003": {
+      "issueKey": "SCRUM-3886",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:04:15Z",
+      "finishedAt": "2026-12-31T22:07:57Z",
+      "observation": "ShinyText e GradientText; 350/350 e build OK."
+    },
+    "TASK-004": {
+      "issueKey": "SCRUM-3887",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:07:57Z",
+      "finishedAt": "2026-12-31T22:11:46Z",
+      "observation": "CountUp; 390/390, build e build-storybook (checkpoint US-001) OK."
+    },
+    "TASK-005": {
+      "issueKey": "SCRUM-3888",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:11:46Z",
+      "finishedAt": "2026-12-31T22:17:10Z",
+      "observation": "Reveal e Magnet; 431/431 e build OK."
+    },
+    "TASK-006": {
+      "issueKey": "SCRUM-3889",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:17:10Z",
+      "finishedAt": "2026-12-31T22:21:53Z",
+      "observation": "Spotlight e Tilted; 456/456 e build OK."
+    },
+    "TASK-007": {
+      "issueKey": "SCRUM-3890",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:21:53Z",
+      "finishedAt": "2026-12-31T22:40:21Z",
+      "observation": "StarBorder; build e build-storybook OK; 468/468 em 2 de 3 rodadas; 1 rodada com timeouts sob carga externa (load ~60)."
+    },
+    "TASK-008": {
+      "issueKey": "SCRUM-3891",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:40:21Z",
+      "finishedAt": "2026-12-31T22:44:20Z",
+      "observation": "Aurora; 484/484 e build OK."
+    },
+    "TASK-009": {
+      "issueKey": "SCRUM-3892",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:44:20Z",
+      "finishedAt": "2026-12-31T22:51:42Z",
+      "observation": "Particles; 508/508 com 2 workers, build e build-storybook OK; intermitência sob carga (star-border, select)."
+    },
+    "TASK-010": {
+      "issueKey": "SCRUM-3893",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T22:51:42Z",
+      "finishedAt": "2026-12-31T23:11:47Z",
+      "observation": "12 itens verificados juntos; contraste mínimo 4,87:1; 518/518 com 2 workers; npm run test padrão instável sob carga."
+    },
+    "TASK-011": {
+      "issueKey": "SCRUM-3894",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T23:11:47Z",
+      "finishedAt": "2026-12-31T23:27:45Z",
+      "observation": "0.8.0, tree-shaking e README; 518/518 com 2 workers; npm run test padrão 512/518 por timeout sob carga externa."
+    },
+    "TASK-012": {
+      "issueKey": "SCRUM-3896",
+      "status": "done",
+      "owner": "sdd-implementer",
+      "startedAt": "2026-12-31T18:45:39Z",
+      "finishedAt": "2026-12-31T21:26:37Z",
+      "observation": "PR 9 mesclado (af7ee9e); CI da master verde com Storybook publicado (run 53030956858). AC-042 a AC-044 atendidos.",
+      "pullRequest": "https://github.com/Pakitec/pakitec-angular-components/pull/9"
+    }
+  },
+  "qa": {
+    "issueKey": "SCRUM-3895",
+    "status": "done",
+    "attempts": 1,
+    "startedAt": "2026-12-31T23:27:35Z",
+    "finishedAt": "2027-01-01T00:23:06Z",
+    "observation": "PASS ciclo 1/3. Ressalva AC-040: npm run test padrão instável sob carga externa. Observações: timeout de testes, revealRepeat na story, padrões exibidos como constantes no Storybook."
+  },
+  "attempts": {
+    "SPEC": 1,
+    "RESEARCH": 1,
+    "PLAN": 1,
+    "TASK-012": 1,
+    "TASK-001": 1,
+    "TASK-002": 1,
+    "TASK-003": 1,
+    "TASK-004": 1,
+    "TASK-005": 1,
+    "TASK-006": 1,
+    "TASK-007": 1,
+    "TASK-008": 1,
+    "TASK-009": 1,
+    "TASK-010": 1,
+    "TASK-011": 1
+  },
+  "eventLedger": {
+    "SCRUM-3880/plan/ac515587293a/started": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "PLAN_STARTED",
+      "commentId": "21114",
+      "recordedAt": "2026-12-31T18:14:01.593Z"
+    },
+    "SCRUM-3880/plan/ac515587293a/blocked": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "PLAN_BLOCKED",
+      "commentId": "21115",
+      "recordedAt": "2026-12-31T18:15:09.263Z"
+    },
+    "SCRUM-3880/plan/773ec153cc6b/mode": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "PHASE_STARTED",
+      "commentId": "21116",
+      "recordedAt": "2026-12-31T18:19:21.316Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r1/SPEC/1/started": {
+      "issueKey": "SCRUM-3881",
+      "eventType": "TASK_STARTED",
+      "commentId": "21117",
+      "recordedAt": "2026-12-31T18:20:27.708Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r1/SPEC/1/completed": {
+      "issueKey": "SCRUM-3881",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21118",
+      "recordedAt": "2026-12-31T18:23:28.072Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r1/RESEARCH/1/started": {
+      "issueKey": "SCRUM-3882",
+      "eventType": "TASK_STARTED",
+      "commentId": "21119",
+      "recordedAt": "2026-12-31T18:23:31.542Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r1/RESEARCH/1/completed": {
+      "issueKey": "SCRUM-3882",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21120",
+      "recordedAt": "2026-12-31T18:27:44.040Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r1/PLAN/1/started": {
+      "issueKey": "SCRUM-3883",
+      "eventType": "TASK_STARTED",
+      "commentId": "21121",
+      "recordedAt": "2026-12-31T18:28:19.188Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r1/PLAN/1/completed": {
+      "issueKey": "SCRUM-3883",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21124",
+      "recordedAt": "2026-12-31T18:31:57.102Z"
+    },
+    "SCRUM-3880/plan/fae5b5af8766/r2/started": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "PLAN_STARTED",
+      "commentId": "21125",
+      "recordedAt": "2026-12-31T18:39:42.539Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/build/started": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "PHASE_STARTED",
+      "commentId": "21126",
+      "recordedAt": "2026-12-31T18:45:10.383Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-012/1/started": {
+      "issueKey": "SCRUM-3896",
+      "eventType": "TASK_STARTED",
+      "commentId": "21127",
+      "recordedAt": "2026-12-31T18:45:46.337Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-012/1/pr-opened": {
+      "issueKey": "SCRUM-3896",
+      "eventType": "TASK_PROGRESS",
+      "commentId": "21129",
+      "recordedAt": "2026-12-31T18:55:19.349Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/build/blocked-pr9": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "BUILD_BLOCKED",
+      "commentId": "21130",
+      "recordedAt": "2026-12-31T18:55:22.388Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-012/1/completed": {
+      "issueKey": "SCRUM-3896",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21135",
+      "recordedAt": "2026-12-31T21:26:47.769Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/build/resumed-task001": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "PHASE_STARTED",
+      "commentId": "21136",
+      "recordedAt": "2026-12-31T21:27:20.051Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-001/1/started": {
+      "issueKey": "SCRUM-3884",
+      "eventType": "TASK_STARTED",
+      "commentId": "21137",
+      "recordedAt": "2026-12-31T21:27:23.742Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-001/1/completed": {
+      "issueKey": "SCRUM-3884",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21138",
+      "recordedAt": "2026-12-31T22:00:26.164Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-002/1/started": {
+      "issueKey": "SCRUM-3885",
+      "eventType": "TASK_STARTED",
+      "commentId": "21139",
+      "recordedAt": "2026-12-31T22:00:29.779Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-002/1/completed": {
+      "issueKey": "SCRUM-3885",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21140",
+      "recordedAt": "2026-12-31T22:04:08.299Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-003/1/started": {
+      "issueKey": "SCRUM-3886",
+      "eventType": "TASK_STARTED",
+      "commentId": "21141",
+      "recordedAt": "2026-12-31T22:04:11.892Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-003/1/completed": {
+      "issueKey": "SCRUM-3886",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21142",
+      "recordedAt": "2026-12-31T22:07:49.973Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-004/1/started": {
+      "issueKey": "SCRUM-3887",
+      "eventType": "TASK_STARTED",
+      "commentId": "21143",
+      "recordedAt": "2026-12-31T22:07:53.404Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-004/1/completed": {
+      "issueKey": "SCRUM-3887",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21144",
+      "recordedAt": "2026-12-31T22:11:20.754Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-005/1/started": {
+      "issueKey": "SCRUM-3888",
+      "eventType": "TASK_STARTED",
+      "commentId": "21145",
+      "recordedAt": "2026-12-31T22:11:42.474Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-005/1/completed": {
+      "issueKey": "SCRUM-3888",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21148",
+      "recordedAt": "2026-12-31T22:17:03.180Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-006/1/started": {
+      "issueKey": "SCRUM-3889",
+      "eventType": "TASK_STARTED",
+      "commentId": "21149",
+      "recordedAt": "2026-12-31T22:17:06.348Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-006/1/completed": {
+      "issueKey": "SCRUM-3889",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21150",
+      "recordedAt": "2026-12-31T22:21:47.228Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-007/1/started": {
+      "issueKey": "SCRUM-3890",
+      "eventType": "TASK_STARTED",
+      "commentId": "21151",
+      "recordedAt": "2026-12-31T22:21:50.459Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-007/1/completed": {
+      "issueKey": "SCRUM-3890",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21160",
+      "recordedAt": "2026-12-31T22:40:13.655Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-008/1/started": {
+      "issueKey": "SCRUM-3891",
+      "eventType": "TASK_STARTED",
+      "commentId": "21161",
+      "recordedAt": "2026-12-31T22:40:17.088Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-008/1/completed": {
+      "issueKey": "SCRUM-3891",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21164",
+      "recordedAt": "2026-12-31T22:44:14.040Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-009/1/started": {
+      "issueKey": "SCRUM-3892",
+      "eventType": "TASK_STARTED",
+      "commentId": "21165",
+      "recordedAt": "2026-12-31T22:44:16.713Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-009/1/completed": {
+      "issueKey": "SCRUM-3892",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21171",
+      "recordedAt": "2026-12-31T22:51:34.885Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-010/1/started": {
+      "issueKey": "SCRUM-3893",
+      "eventType": "TASK_STARTED",
+      "commentId": "21172",
+      "recordedAt": "2026-12-31T22:51:37.792Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-010/1/completed": {
+      "issueKey": "SCRUM-3893",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21185",
+      "recordedAt": "2026-12-31T23:11:27.078Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-011/1/started": {
+      "issueKey": "SCRUM-3894",
+      "eventType": "TASK_STARTED",
+      "commentId": "21186",
+      "recordedAt": "2026-12-31T23:11:30.192Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/TASK-011/1/completed": {
+      "issueKey": "SCRUM-3894",
+      "eventType": "TASK_COMPLETED",
+      "commentId": "21187",
+      "recordedAt": "2026-12-31T23:27:31.069Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/QA/1/started": {
+      "issueKey": "SCRUM-3895",
+      "eventType": "QA_STARTED",
+      "commentId": "21188",
+      "recordedAt": "2026-12-31T23:27:34.900Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/QA/1/passed": {
+      "issueKey": "SCRUM-3895",
+      "eventType": "QA_PASSED",
+      "commentId": "21198",
+      "recordedAt": "2027-01-01T00:23:06.387Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/code-review/1/started": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "CODE_REVIEW_STARTED",
+      "commentId": "21199",
+      "recordedAt": "2027-01-01T00:23:30Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/code-review/1/completed": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "CODE_REVIEW_COMPLETED",
+      "commentId": "21200",
+      "recordedAt": "2027-01-01T00:25:40Z"
+    },
+    "SCRUM-3880/b7b8a9cd-5ed6-4cec-8800-84432d32ddd9/r2/build/completed": {
+      "issueKey": "SCRUM-3880",
+      "eventType": "BUILD_COMPLETED",
+      "commentId": "21201",
+      "recordedAt": "2027-01-01T00:26:39.577Z"
+    }
+  },
+  "pendingJiraEvents": [],
+  "blockers": [],
+  "validations": [
+    {
+      "task": "TASK-012",
+      "command": "repro diálogo+toast, ordem forçada (antes)",
+      "status": "FAIL",
+      "summary": "Esperado: 4 falhas, 7 passando"
+    },
+    {
+      "task": "TASK-012",
+      "command": "repro diálogo+toast, ordem forçada (depois)",
+      "status": "PASS",
+      "summary": "11/11"
+    },
+    {
+      "task": "TASK-012",
+      "command": "VITEST_MAX_WORKERS=1 npm run test",
+      "status": "PASS",
+      "summary": "212/212"
+    },
+    {
+      "task": "TASK-012",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "212/212 em 3 repetições; 1a execução 209/212 com 3 timeouts de 5000 ms (AppShell, Date, Select)"
+    },
+    {
+      "task": "TASK-012",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-012",
+      "command": "npm run build-storybook",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-001",
+      "command": "npm ci (npm 10.9.8)",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-001",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "243/243"
+    },
+    {
+      "task": "TASK-001",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-002",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "310/310"
+    },
+    {
+      "task": "TASK-002",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-003",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "350/350"
+    },
+    {
+      "task": "TASK-003",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-004",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "390/390"
+    },
+    {
+      "task": "TASK-004",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-004",
+      "command": "npm run build-storybook (checkpoint US-001)",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-005",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "431/431"
+    },
+    {
+      "task": "TASK-005",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-006",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "456/456"
+    },
+    {
+      "task": "TASK-006",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-007",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "468/468 em 2 de 3 rodadas"
+    },
+    {
+      "task": "TASK-007",
+      "command": "npm run test (rodada 1)",
+      "status": "FAIL",
+      "summary": "3 timeouts de 5000 ms sob carga"
+    },
+    {
+      "task": "TASK-007",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-007",
+      "command": "npm run build-storybook (checkpoint US-002)",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-008",
+      "command": "npm run test",
+      "status": "PASS",
+      "summary": "484/484"
+    },
+    {
+      "task": "TASK-008",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-009",
+      "command": "npm run test (carga alta)",
+      "status": "FAIL",
+      "summary": "506/508: timeout star-border e paki-select"
+    },
+    {
+      "task": "TASK-009",
+      "command": "VITEST_MAX_WORKERS=2 npm run test",
+      "status": "PASS",
+      "summary": "508/508"
+    },
+    {
+      "task": "TASK-009",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-009",
+      "command": "npm run build-storybook (checkpoint US-003)",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-010",
+      "command": "VITEST_MAX_WORKERS=2 npm run test",
+      "status": "PASS",
+      "summary": "518/518"
+    },
+    {
+      "task": "TASK-010",
+      "command": "npm run test",
+      "status": "FAIL",
+      "summary": "timeouts de 5000 ms sob carga externa"
+    },
+    {
+      "task": "TASK-010",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-010",
+      "command": "npm run build-storybook",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-011",
+      "command": "npm run test",
+      "status": "FAIL",
+      "summary": "512/518, timeouts sob carga externa"
+    },
+    {
+      "task": "TASK-011",
+      "command": "VITEST_MAX_WORKERS=2 npm run test",
+      "status": "PASS",
+      "summary": "518/518"
+    },
+    {
+      "task": "TASK-011",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-011",
+      "command": "npm run verify:treeshaking",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "TASK-011",
+      "command": "npm run build-storybook",
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "task": "QA",
+      "command": "npm run test",
+      "status": "FAIL",
+      "summary": "timeouts de 5000 ms sob carga externa 50-400"
+    },
+    {
+      "task": "QA",
+      "command": "npm run test (3 workers)",
+      "status": "PASS",
+      "summary": "518/518"
+    },
+    {
+      "task": "QA",
+      "command": "npm run build; verify:treeshaking; build-storybook",
+      "status": "PASS",
+      "summary": ""
+    }
+  ],
+  "updatedAt": "2027-01-01T00:26:45Z",
+  "visualEvidence": {
+    "criteria": [
+      {
+        "criteriaId": "AC-001",
+        "attachmentId": "12376",
+        "fileName": "SCRUM-3880-AC-001-1280x720.png",
+        "sha256": "6576177c9767ee3386049788dfc9834b4b5dfcf735511cc1dd63c716116a4f4f",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-003",
+        "attachmentId": "12378",
+        "fileName": "SCRUM-3880-AC-003-1280x720.png",
+        "sha256": "5ce0932390d0666b56adaa0102db3cca7ad09e1fd9eed0b70314f003156b0ffa",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-005",
+        "attachmentId": "12380",
+        "fileName": "SCRUM-3880-AC-005-1280x720.png",
+        "sha256": "a06d5e2021a935ad92a5aa5c8a095aa5db7612bc64824250c1b8caa539623b4f",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-007",
+        "attachmentId": "12381",
+        "fileName": "SCRUM-3880-AC-007-1280x720.png",
+        "sha256": "e5297a54c2cf1b6edbb6e6333f2ae868600df41e3ed31fc5d9fb64d6141f488d",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-009",
+        "attachmentId": "12383",
+        "fileName": "SCRUM-3880-AC-009-1280x720.png",
+        "sha256": "20f213908d19d8013ed6051b4ace5edb07c94ca7d2e926ec4ddd6799da4652dd",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-012",
+        "attachmentId": "12384",
+        "fileName": "SCRUM-3880-AC-012-1280x720.png",
+        "sha256": "6731dc1b159f4b71c8b8390461ead72582719b5d5044f0c98ecfbe52f481aaf1",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-014",
+        "attachmentId": "12386",
+        "fileName": "SCRUM-3880-AC-014-1280x720.png",
+        "sha256": "8400a6b4af2b528067579054e0bf4a760c13c89911be71ee1a48db370633aa93",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-016",
+        "attachmentId": "12388",
+        "fileName": "SCRUM-3880-AC-016-1280x720.png",
+        "sha256": "dd5d0ca775cd2d72d2862fc78d84ca4e2a0f27fd1c0af102948de75543627040",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-018",
+        "attachmentId": "12389",
+        "fileName": "SCRUM-3880-AC-018-1280x720.png",
+        "sha256": "db2ea94d61070b87a1dc0d0bc4229e653ebf7f7fa21d521d815d32f55350a5f8",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-020",
+        "attachmentId": "12390",
+        "fileName": "SCRUM-3880-AC-020-1280x720.png",
+        "sha256": "afdd2a2d54e0afb597aad09d4911fef6e9b649ce4147c7ae1e33654918463af0",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-022",
+        "attachmentId": "12392",
+        "fileName": "SCRUM-3880-AC-022-1280x720.png",
+        "sha256": "370fad3d0380ba65fd7f11d1e0894d1502282942ef8f40254e6f4f965bdbecd2",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-024",
+        "attachmentId": "12394",
+        "fileName": "SCRUM-3880-AC-024-1280x720.png",
+        "sha256": "246484d047973a5279e8294e0c2cdf3dc7faaeb456b7fb9e4bf5feb7113c67f8",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-027",
+        "attachmentId": "12395",
+        "fileName": "SCRUM-3880-AC-027-1280x720.png",
+        "sha256": "76c98e3158c197945b18899653af2a922bf0a713f4483cf9d2919875f0e26a62",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-036",
+        "attachmentId": "12396",
+        "fileName": "SCRUM-3880-AC-036-1280x720.png",
+        "sha256": "9bf51f087cfc1cf9e2a908e942e43024953aef43b3cd9cd0db5bc376ab5fe02c",
+        "commentId": "21191"
+      },
+      {
+        "criteriaId": "AC-044",
+        "attachmentId": "12368",
+        "fileName": "SCRUM-3880-AC-044-1280x720.png",
+        "sha256": "57bb442925ac157b2287480496ee119dd821fa5ef963bec3912512943891da8e",
+        "commentId": "21128"
+      }
+    ],
+    "manifestPath": "evidence/SCRUM-3880/manifest.json"
+  },
+  "buildPreconditions": [
+    "TASK-012: sem pre-condicao de aprovacao; branch nova a partir da origin/master; PR antecipado so da correcao, sem bump.",
+    "TASK-001 a TASK-011: TASK-012 mesclada na master (pelo Leo) e CI verde.",
+    "TASK-001 a TASK-011: o Leo aprova a secao \"Comportamento por item\" da spec.md.",
+    "Se o AC-044 falhar, parar e consultar o Leo antes de alterar o componente de toast."
+  ],
+  "executionOrder": [
+    "TASK-012",
+    "TASK-001",
+    "TASK-002",
+    "TASK-003",
+    "TASK-004",
+    "TASK-005",
+    "TASK-006",
+    "TASK-007",
+    "TASK-008",
+    "TASK-009",
+    "TASK-010",
+    "TASK-011"
+  ],
+  "buildConcurrency": "sequential",
+  "buildStartedAt": "2026-12-31T18:45:03Z",
+  "buildFinishedAt": "2027-01-01T00:26:06Z",
+  "behaviorTableApproval": {
+    "approved": true,
+    "approvedAt": "2026-12-31T21:26:37Z",
+    "specHash": "bab7e5235f1c2cfe87ac18ae84d1cda342a8ea58e8ef0c43d449416e3fa63c33",
+    "source": "Instrução do Léo no chat (\"faca vc isso\") em resposta ao pedido de aprovação da tabela \"Comportamento por item\"."
+  },
+  "cardBranch": "feat/SCRUM-3880",
+  "codeReview": {
+    "startedAt": "2027-01-01T00:23:20Z",
+    "finishedAt": "2027-01-01T00:26:00Z",
+    "status": "REVIEWED",
+    "findings": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 3
+    }
+  }
+}

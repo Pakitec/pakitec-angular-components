@@ -1,0 +1,35 @@
+:host {
+  color: var(--paki-shiny-color, var(--color-text-secondary, #5b5e6b));
+  display: block;
+}
+
+// O bloco único faz o brilho cobrir todas as linhas de um texto longo.
+.paki-shiny__text {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+// A cor sólida do fundo mantém o texto visível fora da faixa de brilho.
+:host(.paki-shiny--animated) .paki-shiny__text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-color: var(--paki-shiny-color, var(--color-text-secondary, #5b5e6b));
+  background-image: linear-gradient(
+    110deg,
+    transparent 40%,
+    var(--paki-shiny-shine, var(--color-text-primary, #12131a)) 50%,
+    transparent 60%
+  );
+  background-position: 150% 0;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active), print {
+  :host(.paki-shiny--animated) .paki-shiny__text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
